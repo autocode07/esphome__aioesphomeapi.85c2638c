@@ -1,0 +1,11 @@
+#!/bin/bash
+
+cd "$(dirname "$0")/.."
+set -euxo pipefail
+
+black --safe aioesphomeapi tests
+pylint aioesphomeapi
+flake8 aioesphomeapi
+isort aioesphomeapi tests
+mypy aioesphomeapi
+pytest tests
